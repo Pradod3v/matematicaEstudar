@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatLógica — Combinatória, Probabilidade & Estatística</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e29;
+    --border: #252a38;
+    --accent: #e8c547;
+    --accent2: #4fc3f7;
+    --accent3: #f06292;
+    --text: #e8eaf0;
+    --text-muted: #7a8099;
+    --text-dim: #4a5068;
+    --green: #69f0ae;
+    --purple: #ce93d8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--text); }
+
+  .header-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .header-nav a:hover,
+  .header-nav a.active {
+    color: var(--accent);
+    background: rgba(232,197,71,0.08);
+  }
+
+  /* LAYOUT */
+  .app {
+    display: flex;
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  aside {
+    width: 280px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-track { background: transparent; }
+  aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .sidebar-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+
+  .sidebar-link:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+    border-left-color: var(--border);
+  }
+
+  .sidebar-link.active {
+    color: var(--accent);
+    background: rgba(232,197,71,0.06);
+    border-left-color: var(--accent);
+  }
+
+  .sidebar-link .icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    margin-left: 280px;
+    flex: 1;
+    padding: 3rem 4rem;
+    max-width: calc(100% - 280px);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 0 5rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(232,197,71,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.2);
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-stat .label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* TOPIC SECTIONS */
+  .topic {
+    scroll-margin-top: 90px;
+    margin-bottom: 4rem;
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .topic-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    border: 1px solid;
+  }
+
+  .ic-yellow { background: rgba(232,197,71,0.1); border-color: rgba(232,197,71,0.2); }
+  .ic-blue   { background: rgba(79,195,247,0.1); border-color: rgba(79,195,247,0.2); }
+  .ic-pink   { background: rgba(240,98,146,0.1); border-color: rgba(240,98,146,0.2); }
+  .ic-green  { background: rgba(105,240,174,0.1); border-color: rgba(105,240,174,0.2); }
+  .ic-purple { background: rgba(206,147,216,0.1); border-color: rgba(206,147,216,0.2); }
+
+  .topic-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .topic-header-text p.subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+  }
+
+  .topic-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 1.5rem 0 0.6rem;
+  }
+
+  .topic-body h3:first-child { margin-top: 0; }
+
+  .topic-body p {
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .topic-body ul, .topic-body ol {
+    color: var(--text-muted);
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .topic-body li { margin-bottom: 0.3rem; }
+
+  /* FORMULA BLOCKS */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    overflow-x: auto;
+  }
+
+  .formula.blue  { border-left-color: var(--accent2); color: var(--accent2); }
+  .formula.pink  { border-left-color: var(--accent3); color: var(--accent3); }
+  .formula.green { border-left-color: var(--green); color: var(--green); }
+  .formula.purple { border-left-color: var(--purple); color: var(--purple); }
+
+  /* EXAMPLE BOXES */
+  .example {
+    background: rgba(105,240,174,0.04);
+    border: 1px solid rgba(105,240,174,0.15);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .example-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+
+  .example p { color: #b0c4c0; margin: 0; }
+
+  /* NOTE BOXES */
+  .note {
+    background: rgba(79,195,247,0.04);
+    border: 1px solid rgba(79,195,247,0.15);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .note-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .note p { color: #9ab8c8; margin: 0; }
+
+  /* TABLES */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .data-table th {
+    background: var(--surface2);
+    color: var(--accent);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 0.65rem 1rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(37,42,56,0.5);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* GRID CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(232,197,71,0.3); }
+
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #0d0f14;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .cta-btn:hover {
+    background: #f0d060;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(232,197,71,0.25);
+  }
+
+  /* BOTTOM CTA */
+  .bottom-cta {
+    text-align: center;
+    padding: 4rem 0;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .bottom-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .bottom-cta p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    aside { display: none; }
+    main { margin-left: 0; padding: 2rem 1.5rem; max-width: 100%; }
+  }
+
+  /* ANIMATION */
+  .topic { opacity: 0; transform: translateY(16px); animation: fadeUp 0.5s forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .topic:nth-child(1)  { animation-delay: 0.05s; }
+  .topic:nth-child(2)  { animation-delay: 0.10s; }
+  .topic:nth-child(3)  { animation-delay: 0.15s; }
+  .topic:nth-child(4)  { animation-delay: 0.20s; }
+  .topic:nth-child(5)  { animation-delay: 0.25s; }
+  .topic:nth-child(6)  { animation-delay: 0.30s; }
+  .topic:nth-child(7)  { animation-delay: 0.35s; }
+  .topic:nth-child(8)  { animation-delay: 0.40s; }
+  .topic:nth-child(9)  { animation-delay: 0.45s; }
+  .topic:nth-child(10) { animation-delay: 0.50s; }
+  .topic:nth-child(11) { animation-delay: 0.55s; }
+  .topic:nth-child(12) { animation-delay: 0.60s; }
+  .topic:nth-child(13) { animation-delay: 0.65s; }
+  .topic:nth-child(14) { animation-delay: 0.70s; }
+  .topic:nth-child(15) { animation-delay: 0.75s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Mat<span>Lógica</span></div>
+  <nav class="header-nav">
+    <a href="index.html" class="active">Teoria</a>
+    <a href="questoes.html">Banco de Questões</a>
+  </nav>
+</header>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Contagem</div>
+    <a href="#contagem"    class="sidebar-link"><span class="icon">🔢</span>Princípios de Contagem</a>
+    <a href="#fatorial"    class="sidebar-link"><span class="icon">❕</span>Fatorial</a>
+    <a href="#permutacao"  class="sidebar-link"><span class="icon">🔄</span>Permutação</a>
+    <a href="#arranjo"     class="sidebar-link"><span class="icon">📐</span>Arranjo</a>
+    <a href="#combinacao"  class="sidebar-link"><span class="icon">🎲</span>Combinação</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Álgebra Combinatória</div>
+    <a href="#binomial"    class="sidebar-link"><span class="icon">📊</span>Números Binomiais</a>
+    <a href="#newton"      class="sidebar-link"><span class="icon">🍎</span>Binômio de Newton</a>
+    <a href="#termogeral"  class="sidebar-link"><span class="icon">🔍</span>Termo Geral</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Probabilidade</div>
+    <a href="#probabilidade" class="sidebar-link"><span class="icon">🎯</span>Probabilidade Básica</a>
+    <a href="#probsoma"      class="sidebar-link"><span class="icon">➕</span>Regra da Adição</a>
+    <a href="#probmult"      class="sidebar-link"><span class="icon">✖️</span>Regra da Multiplicação</a>
+    <a href="#binomialprob"  class="sidebar-link"><span class="icon">📈</span>Distribuição Binomial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Estatística</div>
+    <a href="#media"     class="sidebar-link"><span class="icon">⚖️</span>Média</a>
+    <a href="#mediana"   class="sidebar-link"><span class="icon">🎚️</span>Mediana</a>
+    <a href="#moda"      class="sidebar-link"><span class="icon">🏆</span>Moda</a>
+    <a href="#dispersao" class="sidebar-link"><span class="icon">📏</span>Amplitude, Variância e Desvio</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Guia Completo para o ENEM</div>
+    <h1>Combinatória, Probabilidade<br>& <em>Estatística</em></h1>
+    <p>Todos os conceitos explicados de forma clara, com fórmulas, exemplos práticos e raciocínio passo a passo.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">15</span><span class="label">Tópicos</span></div>
+      <div class="hero-stat"><span class="num">40+</span><span class="label">Fórmulas</span></div>
+      <div class="hero-stat"><span class="num">30+</span><span class="label">Exemplos</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ==================== CONTAGEM ==================== -->
+  <section class="topic" id="contagem">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-yellow">🔢</div>
+      <div class="topic-header-text">
+        <h2>Princípios de Contagem</h2>
+        <p class="subtitle">Multiplicativo e Aditivo — a base de tudo</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>O que é Análise Combinatória?</h3>
+      <p>É o ramo da matemática que estuda métodos para contar, listar e organizar elementos de conjuntos de forma eficiente — sem precisar listar cada possibilidade individualmente.</p>
+
+      <h3>Princípio Multiplicativo (ou da Multiplicação)</h3>
+      <p>Se um evento pode ocorrer de <strong>m</strong> maneiras e, independentemente dele, outro evento pode ocorrer de <strong>n</strong> maneiras, então os dois eventos juntos podem ocorrer de <strong>m × n</strong> maneiras.</p>
+      <div class="formula">Total = m₁ × m₂ × m₃ × ... × mₙ</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Uma lanchonete oferece 4 tipos de pão e 5 tipos de recheio. Quantos sanduíches diferentes podem ser feitos? → 4 × 5 = <strong>20 sanduíches</strong></p>
+      </div>
+
+      <h3>Princípio Aditivo (ou da Adição)</h3>
+      <p>Se dois eventos são <strong>mutuamente exclusivos</strong> (não podem ocorrer ao mesmo tempo), o número total de maneiras é a <strong>soma</strong> dos casos de cada evento.</p>
+      <div class="formula blue">Total = m + n</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Em uma eleição, candidatos masculinos são 4 e femininos são 3. Quantas escolhas há para eleger 1 candidato? → 4 + 3 = <strong>7 escolhas</strong></p>
+      </div>
+
+      <div class="note">
+        <div class="note-label">⚠️ Atenção</div>
+        <p>Use a <strong>multiplicação</strong> quando as escolhas ocorrem ao mesmo tempo (E). Use a <strong>adição</strong> quando as escolhas são alternativas (OU).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FATORIAL ==================== -->
+  <section class="topic" id="fatorial">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-yellow">❕</div>
+      <div class="topic-header-text">
+        <h2>Fatorial</h2>
+        <p class="subtitle">A operação que multiplica todos os inteiros até n</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Definição</h3>
+      <p>O fatorial de um número natural n (escrito como n!) é o produto de todos os inteiros positivos de 1 até n.</p>
+      <div class="formula">n! = n × (n-1) × (n-2) × ... × 2 × 1</div>
+      <p>Por convenção: <strong>0! = 1</strong> e <strong>1! = 1</strong></p>
+
+      <h3>Exemplos práticos</h3>
+      <table class="data-table">
+        <thead><tr><th>n</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>0!</td><td>Convenção</td><td>1</td></tr>
+          <tr><td>1!</td><td>1</td><td>1</td></tr>
+          <tr><td>2!</td><td>2 × 1</td><td>2</td></tr>
+          <tr><td>3!</td><td>3 × 2 × 1</td><td>6</td></tr>
+          <tr><td>4!</td><td>4 × 3 × 2 × 1</td><td>24</td></tr>
+          <tr><td>5!</td><td>5 × 4 × 3 × 2 × 1</td><td>120</td></tr>
+          <tr><td>6!</td><td>6 × 5!</td><td>720</td></tr>
+          <tr><td>10!</td><td>10 × 9!</td><td>3.628.800</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Simplificação de fatoriais</h3>
+      <p>Uma estratégia fundamental: ao dividir fatoriais, cancele os termos comuns.</p>
+      <div class="formula">8! / 5! = (8 × 7 × 6 × 5!) / 5! = 8 × 7 × 6 = 336</div>
+    </div>
+  </section>
+
+  <!-- ==================== PERMUTAÇÃO ==================== -->
+  <section class="topic" id="permutacao">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-blue">🔄</div>
+      <div class="topic-header-text">
+        <h2>Permutação</h2>
+        <p class="subtitle">Ordenar todos os elementos de um conjunto</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Permutação Simples (sem repetição)</h3>
+      <p>É o número de maneiras de <strong>ordenar todos os n elementos</strong> distintos de um conjunto. A <em>ordem importa</em> e cada elemento é usado uma vez.</p>
+      <div class="formula blue">Pₙ = n!</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>De quantas maneiras 5 pessoas podem se sentar em 5 cadeiras? → P₅ = 5! = 120 maneiras</p>
+      </div>
+
+      <h3>Permutação com Repetição</h3>
+      <p>Quando existem elementos repetidos, divide-se o fatorial total pelos fatoriais das repetições de cada elemento.</p>
+      <div class="formula blue">Pₙ(a,b,c,...) = n! / (a! × b! × c! × ...)</div>
+      <p>onde a, b, c, ... são as quantidades de cada elemento repetido.</p>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Quantos anagramas tem a palavra BANANA? → 6 letras: B(1), A(3), N(2) → 6! / (1! × 3! × 2!) = 720 / (1 × 6 × 2) = <strong>60 anagramas</strong></p>
+      </div>
+
+      <h3>Permutação Circular</h3>
+      <p>Quando os elementos são dispostos em um círculo, fixa-se um elemento de referência.</p>
+      <div class="formula blue">PC = (n-1)!</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>De quantas formas 6 pessoas podem se sentar ao redor de uma mesa circular? → (6-1)! = 5! = <strong>120 formas</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ARRANJO ==================== -->
+  <section class="topic" id="arranjo">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-blue">📐</div>
+      <div class="topic-header-text">
+        <h2>Arranjo</h2>
+        <p class="subtitle">Ordenar p elementos dentre n disponíveis</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Arranjo Simples</h3>
+      <p>É o número de maneiras de escolher e <strong>ordenar p elementos</strong> a partir de um conjunto de n elementos distintos (p ≤ n). A ordem importa.</p>
+      <div class="formula pink">Aₙ,ₚ = n! / (n-p)!</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>De 8 atletas, quantas formas há de distribuir medalhas de ouro, prata e bronze (p=3)? → A₈,₃ = 8! / (8-3)! = 8! / 5! = 8×7×6 = <strong>336 formas</strong></p>
+      </div>
+
+      <h3>Diferença entre Arranjo e Permutação</h3>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Permutação</div>
+          <p>Usa <strong>todos</strong> os n elementos. (p = n)</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Arranjo</div>
+          <p>Usa <strong>parte</strong> dos n elementos. (p &lt; n)</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Ordem</div>
+          <p>Em ambos, a <strong>ordem importa</strong>: AB ≠ BA.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="note-label">💡 Dica</div>
+        <p>A permutação é um caso especial de arranjo: Pₙ = Aₙ,ₙ = n!/0! = n!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMBINAÇÃO ==================== -->
+  <section class="topic" id="combinacao">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-pink">🎲</div>
+      <div class="topic-header-text">
+        <h2>Combinação</h2>
+        <p class="subtitle">Escolher grupos onde a ordem não importa</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Combinação Simples</h3>
+      <p>É o número de maneiras de escolher p elementos dentre n, <strong>sem importar a ordem</strong> da escolha. Os grupos AB e BA são considerados iguais.</p>
+      <div class="formula pink">C(n,p) = n! / (p! × (n-p)!)</div>
+      <p>Também escrita como Cₙₚ ou "n escolhe p".</p>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>De 10 alunos, quantas comissões de 3 pessoas podem ser formadas? → C(10,3) = 10! / (3! × 7!) = (10×9×8)/(3×2×1) = 720/6 = <strong>120 comissões</strong></p>
+      </div>
+
+      <h3>Propriedades da Combinação</h3>
+      <ul>
+        <li>C(n,0) = C(n,n) = 1</li>
+        <li>C(n,1) = n</li>
+        <li>C(n,p) = C(n, n-p) → simetria</li>
+        <li>C(n,p) + C(n,p+1) = C(n+1, p+1) → Propriedade de Pascal</li>
+      </ul>
+
+      <h3>Arranjo vs Combinação — Regra de Ouro</h3>
+      <div class="note">
+        <div class="note-label">📌 Regra</div>
+        <p>A relação entre arranjo e combinação: <strong>Aₙ,ₚ = C(n,p) × p!</strong>. O arranjo é a combinação multiplicada pelas permutações dos elementos escolhidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BINOMIAL ==================== -->
+  <section class="topic" id="binomial">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-green">📊</div>
+      <div class="topic-header-text">
+        <h2>Números Binomiais (Coeficientes Binomiais)</h2>
+        <p class="subtitle">A base do Triângulo de Pascal</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Definição</h3>
+      <p>Os números binomiais são os coeficientes que aparecem na expansão do binômio (a+b)ⁿ. São exatamente os valores de C(n,k) para cada posição k.</p>
+      <div class="formula green">C(n,k) = (n choose k) = n! / (k! × (n-k)!)</div>
+
+      <h3>Triângulo de Pascal</h3>
+      <p>Cada número é a soma dos dois números diretamente acima. As linhas representam as expansões (a+b)⁰, (a+b)¹, etc.</p>
+      <div class="formula green">
+        Linha 0:         1<br>
+        Linha 1:        1  1<br>
+        Linha 2:       1  2  1<br>
+        Linha 3:      1  3  3  1<br>
+        Linha 4:     1  4  6  4  1<br>
+        Linha 5:    1  5 10 10  5  1
+      </div>
+
+      <h3>Propriedades importantes</h3>
+      <ul>
+        <li>A soma dos coeficientes da linha n é 2ⁿ</li>
+        <li>Os coeficientes são simétricos: C(n,k) = C(n, n-k)</li>
+        <li>C(n,0) + C(n,1) + ... + C(n,n) = 2ⁿ</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== NEWTON ==================== -->
+  <section class="topic" id="newton">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-green">🍎</div>
+      <div class="topic-header-text">
+        <h2>Binômio de Newton</h2>
+        <p class="subtitle">Expandir (a + b)ⁿ sem multiplicar repetidamente</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Fórmula Geral</h3>
+      <p>O binômio de Newton permite expandir a expressão (a + b)ⁿ em uma soma de termos usando os coeficientes binomiais.</p>
+      <div class="formula green">(a + b)ⁿ = Σ C(n,k) × aⁿ⁻ᵏ × bᵏ  (k = 0 até n)</div>
+
+      <h3>Exemplo: expansão de (a+b)³</h3>
+      <div class="formula green">
+        (a+b)³ = C(3,0)a³b⁰ + C(3,1)a²b¹ + C(3,2)a¹b² + C(3,3)a⁰b³<br>
+               = a³ + 3a²b + 3ab² + b³
+      </div>
+
+      <h3>Exemplo: expansão de (x+2)⁴</h3>
+      <div class="formula green">
+        (x+2)⁴ = 1·x⁴ + 4·x³·2 + 6·x²·4 + 4·x·8 + 1·16<br>
+               = x⁴ + 8x³ + 24x² + 32x + 16
+      </div>
+
+      <h3>Casos especiais</h3>
+      <ul>
+        <li><strong>(a - b)ⁿ:</strong> os sinais dos termos alternam (+, -, +, -...)</li>
+        <li><strong>Soma dos coeficientes de (a+b)ⁿ:</strong> faça a = b = 1 → resultado = 2ⁿ</li>
+        <li><strong>Soma alternada dos coeficientes:</strong> faça a=1, b=-1 → resultado = 0</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== TERMO GERAL ==================== -->
+  <section class="topic" id="termogeral">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-green">🔍</div>
+      <div class="topic-header-text">
+        <h2>Termo Geral do Binômio</h2>
+        <p class="subtitle">Encontrar qualquer termo sem expandir tudo</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Fórmula do Termo Geral (Tₖ₊₁)</h3>
+      <p>O k-ésimo termo (começando do k=0) na expansão de (a+b)ⁿ é dado por:</p>
+      <div class="formula green">T(k+1) = C(n,k) × aⁿ⁻ᵏ × bᵏ</div>
+      <p>onde k vai de 0 a n. O índice do termo é k+1 (1º, 2º, 3º... termos).</p>
+
+      <div class="example">
+        <div class="example-label">Exemplo — 4° termo de (x + 2)⁶</div>
+        <p>k = 3 (pois 4° termo → k+1 = 4 → k = 3)<br>
+        T₄ = C(6,3) × x⁶⁻³ × 2³ = 20 × x³ × 8 = <strong>160x³</strong></p>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Exemplo — Termo independente de x em (x + 1/x²)⁹</div>
+        <p>Tₖ₊₁ = C(9,k) × x⁹⁻ᵏ × (1/x²)ᵏ = C(9,k) × x⁹⁻ᵏ⁻²ᵏ = C(9,k) × x⁹⁻³ᵏ<br>
+        Para ser independente de x: 9 - 3k = 0 → k = 3<br>
+        T₄ = C(9,3) = <strong>84</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROBABILIDADE ==================== -->
+  <section class="topic" id="probabilidade">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-purple">🎯</div>
+      <div class="topic-header-text">
+        <h2>Probabilidade Básica</h2>
+        <p class="subtitle">Medindo a chance de um evento ocorrer</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Definição Clássica</h3>
+      <p>A probabilidade de um evento A é a razão entre o número de resultados favoráveis ao evento e o número total de resultados possíveis (igualmente prováveis).</p>
+      <div class="formula purple">P(A) = nº de casos favoráveis / nº de casos totais</div>
+      <p>A probabilidade sempre está no intervalo: <strong>0 ≤ P(A) ≤ 1</strong></p>
+
+      <h3>Espaço Amostral e Evento</h3>
+      <ul>
+        <li><strong>Experimento aleatório:</strong> resultado imprevisível (lançar um dado, jogar uma moeda)</li>
+        <li><strong>Espaço amostral (Ω):</strong> conjunto de todos os resultados possíveis</li>
+        <li><strong>Evento:</strong> qualquer subconjunto do espaço amostral</li>
+        <li><strong>Evento complementar (Aᶜ):</strong> P(Aᶜ) = 1 - P(A)</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">Exemplo — Dado</div>
+        <p>Ao lançar um dado, P(número par) = 3/6 = 1/2 = 50%<br>
+        Espaço amostral Ω = {1,2,3,4,5,6} → casos favoráveis = {2,4,6} → P = 3/6</p>
+      </div>
+
+      <h3>Probabilidade de evento complementar</h3>
+      <div class="formula purple">P(Aᶜ) = 1 - P(A)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Se P(chover) = 0,3, então P(não chover) = 1 - 0,3 = <strong>0,7 = 70%</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROB SOMA ==================== -->
+  <section class="topic" id="probsoma">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-purple">➕</div>
+      <div class="topic-header-text">
+        <h2>Regra da Adição (Soma)</h2>
+        <p class="subtitle">Probabilidade de A ou B ocorrer</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Eventos Mutualmente Exclusivos</h3>
+      <p>Quando dois eventos não podem ocorrer ao mesmo tempo (P(A∩B) = 0):</p>
+      <div class="formula purple">P(A ∪ B) = P(A) + P(B)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Ao lançar um dado, P(tirar 1 ou 2) = P(1) + P(2) = 1/6 + 1/6 = <strong>2/6 = 1/3</strong></p>
+      </div>
+
+      <h3>Eventos Não Exclusivos</h3>
+      <p>Quando os eventos podem ocorrer simultaneamente, usa-se a fórmula de inclusão-exclusão:</p>
+      <div class="formula purple">P(A ∪ B) = P(A) + P(B) - P(A ∩ B)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Num grupo de alunos, P(gostar de matemática) = 0,6, P(gostar de física) = 0,5, P(gostar dos dois) = 0,3.<br>
+        P(gostar de ao menos um) = 0,6 + 0,5 - 0,3 = <strong>0,8 = 80%</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROB MULT ==================== -->
+  <section class="topic" id="probmult">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-purple">✖️</div>
+      <div class="topic-header-text">
+        <h2>Regra da Multiplicação</h2>
+        <p class="subtitle">Probabilidade de A e B ocorrem juntos</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Eventos Independentes</h3>
+      <p>Quando o resultado de A não influencia o resultado de B:</p>
+      <div class="formula purple">P(A ∩ B) = P(A) × P(B)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Lançar uma moeda e um dado: P(cara e número 6) = (1/2) × (1/6) = <strong>1/12</strong></p>
+      </div>
+
+      <h3>Eventos Dependentes (Probabilidade Condicional)</h3>
+      <p>Quando o resultado de A <strong>altera</strong> a probabilidade de B:</p>
+      <div class="formula purple">P(A ∩ B) = P(A) × P(B|A)</div>
+      <p>Onde P(B|A) é a probabilidade de B dado que A já ocorreu.</p>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Uma urna tem 5 bolas vermelhas e 3 azuis. P(2 vermelhas sem reposição)?<br>
+        P = P(1ª vermelha) × P(2ª vermelha | 1ª foi vermelha) = (5/8) × (4/7) = 20/56 = <strong>5/14</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DIST BINOMIAL ==================== -->
+  <section class="topic" id="binomialprob">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-purple">📈</div>
+      <div class="topic-header-text">
+        <h2>Distribuição Binomial de Probabilidades</h2>
+        <p class="subtitle">Probabilidade de k sucessos em n tentativas</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Quando usar?</h3>
+      <p>A distribuição binomial se aplica quando:</p>
+      <ul>
+        <li>O experimento é repetido <strong>n vezes</strong> de forma independente</li>
+        <li>Cada tentativa tem exatamente <strong>dois resultados</strong>: sucesso ou fracasso</li>
+        <li>A probabilidade de sucesso p é <strong>constante</strong> em cada tentativa</li>
+      </ul>
+
+      <h3>Fórmula</h3>
+      <div class="formula purple">P(X = k) = C(n,k) × pᵏ × (1-p)ⁿ⁻ᵏ</div>
+      <p>onde: n = nº de tentativas, k = nº de sucessos desejados, p = probabilidade de sucesso, (1-p) = probabilidade de fracasso.</p>
+
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Uma moeda honesta é lançada 5 vezes. P(sair exatamente 3 caras)?<br>
+        n=5, k=3, p=0,5<br>
+        P(X=3) = C(5,3) × (0,5)³ × (0,5)² = 10 × 0,125 × 0,25 = <strong>0,3125 = 31,25%</strong></p>
+      </div>
+
+      <h3>Média e Variância da Distribuição Binomial</h3>
+      <div class="formula purple">Média (μ) = n × p</div>
+      <div class="formula purple">Variância (σ²) = n × p × (1-p)</div>
+    </div>
+  </section>
+
+  <!-- ==================== ESTATÍSTICA: MÉDIA ==================== -->
+  <section class="topic" id="media">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-yellow">⚖️</div>
+      <div class="topic-header-text">
+        <h2>Média</h2>
+        <p class="subtitle">O valor "central" de um conjunto de dados</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Média Aritmética Simples</h3>
+      <p>A soma de todos os valores dividida pela quantidade de valores.</p>
+      <div class="formula">x̄ = (x₁ + x₂ + ... + xₙ) / n</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Notas: 7, 8, 6, 9, 5 → x̄ = (7+8+6+9+5)/5 = 35/5 = <strong>7,0</strong></p>
+      </div>
+
+      <h3>Média Aritmética Ponderada</h3>
+      <p>Quando cada valor tem um peso diferente.</p>
+      <div class="formula">x̄ₚ = (x₁w₁ + x₂w₂ + ... + xₙwₙ) / (w₁ + w₂ + ... + wₙ)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Prova (peso 3) = 8 e trabalho (peso 1) = 6 → x̄ₚ = (8×3 + 6×1)/(3+1) = 30/4 = <strong>7,5</strong></p>
+      </div>
+
+      <h3>Outras médias</h3>
+      <ul>
+        <li><strong>Média Geométrica:</strong> √(x₁ × x₂ × ... × xₙ) — usada para crescimento percentual</li>
+        <li><strong>Média Harmônica:</strong> n / (1/x₁ + 1/x₂ + ... + 1/xₙ) — usada para velocidades médias</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== MEDIANA ==================== -->
+  <section class="topic" id="mediana">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-yellow">🎚️</div>
+      <div class="topic-header-text">
+        <h2>Mediana</h2>
+        <p class="subtitle">O valor do meio quando ordenados</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Definição</h3>
+      <p>A mediana é o valor central de um conjunto de dados <strong>ordenados</strong>. Ela divide o conjunto em duas partes iguais.</p>
+
+      <h3>Como calcular</h3>
+      <ul>
+        <li><strong>n ímpar:</strong> o valor do meio (posição (n+1)/2)</li>
+        <li><strong>n par:</strong> média dos dois valores centrais (posições n/2 e n/2+1)</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">n ímpar — 5 valores</div>
+        <p>Dados: 3, 7, 8, 10, 15 → Mediana = <strong>8</strong> (3º valor)</p>
+      </div>
+      <div class="example">
+        <div class="example-label">n par — 6 valores</div>
+        <p>Dados: 2, 4, 6, 8, 10, 12 → Mediana = (6+8)/2 = <strong>7</strong></p>
+      </div>
+
+      <div class="note">
+        <div class="note-label">💡 Vantagem</div>
+        <p>A mediana é <strong>resistente a valores extremos</strong> (outliers), ao contrário da média. Por isso é usada para medir renda salarial, por exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODA ==================== -->
+  <section class="topic" id="moda">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-yellow">🏆</div>
+      <div class="topic-header-text">
+        <h2>Moda</h2>
+        <p class="subtitle">O valor que mais se repete</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Definição</h3>
+      <p>A moda é o valor (ou valores) que aparece com maior frequência em um conjunto de dados.</p>
+
+      <h3>Classificações</h3>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Amodal</div>
+          <p>Nenhum valor se repete. Não há moda.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Unimodal</div>
+          <p>Existe apenas <strong>uma</strong> moda.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Bimodal</div>
+          <p>Existem <strong>duas</strong> modas.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Multimodal</div>
+          <p>Existem <strong>mais de duas</strong> modas.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Exemplos</div>
+        <p>
+          {2, 3, 3, 5, 7} → Moda = <strong>3</strong> (unimodal)<br>
+          {1, 2, 2, 4, 5, 5} → Modas = <strong>2 e 5</strong> (bimodal)<br>
+          {1, 2, 3, 4, 5} → <strong>Amodal</strong> (nenhuma moda)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DISPERSÃO ==================== -->
+  <section class="topic" id="dispersao">
+    <div class="topic-header">
+      <div class="topic-icon-wrap ic-blue">📏</div>
+      <div class="topic-header-text">
+        <h2>Amplitude, Variância e Desvio Padrão</h2>
+        <p class="subtitle">Medindo o quanto os dados se espelham</p>
+      </div>
+    </div>
+    <div class="topic-body">
+      <h3>Amplitude</h3>
+      <p>Medida mais simples de dispersão: diferença entre o maior e o menor valor do conjunto.</p>
+      <div class="formula blue">A = Xmáx - Xmín</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Dados: 3, 7, 2, 9, 5 → A = 9 - 2 = <strong>7</strong></p>
+      </div>
+
+      <h3>Variância</h3>
+      <p>Mede o afastamento médio quadrático de cada dado em relação à média. Usa-se o quadrado para eliminar sinais negativos e penalizar desvios grandes.</p>
+      <div class="formula blue">σ² = Σ(xᵢ - x̄)² / n  (população)</div>
+      <div class="formula blue">s² = Σ(xᵢ - x̄)² / (n-1)  (amostra)</div>
+      <div class="example">
+        <div class="example-label">Exemplo</div>
+        <p>Dados: 2, 4, 4, 6 → x̄ = 4<br>
+        Desvios ao quadrado: (2-4)²=4, (4-4)²=0, (4-4)²=0, (6-4)²=4<br>
+        σ² = (4+0+0+4)/4 = <strong>2</strong></p>
+      </div>
+
+      <h3>Desvio Padrão</h3>
+      <p>É a raiz quadrada da variância. Tem a mesma unidade dos dados originais, facilitando a interpretação.</p>
+      <div class="formula blue">σ = √(σ²)</div>
+      <div class="example">
+        <div class="example-label">Interpretação</div>
+        <p>Desvio padrão <strong>pequeno</strong> → dados concentrados próximos à média.<br>
+        Desvio padrão <strong>grande</strong> → dados muito dispersos.</p>
+      </div>
+
+      <h3>Resumo das Medidas de Dispersão</h3>
+      <table class="data-table">
+        <thead><tr><th>Medida</th><th>Fórmula</th><th>Interpretação</th></tr></thead>
+        <tbody>
+          <tr><td>Amplitude</td><td>Xmáx - Xmín</td><td>Range total dos dados</td></tr>
+          <tr><td>Variância</td><td>Σ(xᵢ-x̄)²/n</td><td>Dispersão média quadrática</td></tr>
+          <tr><td>Desvio Padrão</td><td>√Variância</td><td>Dispersão na unidade original</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <h2>Pronto para testar seus conhecimentos?</h2>
+    <p>Acesse o banco de questões estilo ENEM com gabarito comentado.</p>
+    <a href="questoes.html" class="cta-btn">Ir para as Questões →</a>
+  </div>
+
+</main>
+</div>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('.topic');
+  const links = document.querySelectorAll('.sidebar-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`.sidebar-link[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
